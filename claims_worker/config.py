@@ -61,7 +61,7 @@ class Settings:
             host=_text("HOST", "0.0.0.0"),
             port=int(_number("PORT", 8000)),
             peer_timeout_seconds=_number("PEER_TIMEOUT_SECONDS", 3.0),
-            fraud_timeout_seconds=_number("FRAUD_TIMEOUT_SECONDS", 8.0),
+            fraud_timeout_seconds=_number("FRAUD_TIMEOUT_SECONDS", 60.0),
             stp_max_claim_amount=_number("STP_MAX_CLAIM_AMOUNT", 2000.0),
             stp_system_max_claim_amount=_number("STP_SYSTEM_MAX_CLAIM_AMOUNT", 5000.0),
             stp_max_fraud_score=_number("STP_MAX_FRAUD_SCORE", 29.0),
