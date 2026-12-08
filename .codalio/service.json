@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "slug": "claims-worker",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "command": "pip install -r requirements.txt"
+  },
+  "test": {
+    "command": "python -m pytest -q"
+  },
+  "quality": {
+    "command": "ruff check ."
+  },
+  "processes": [
+    {
+      "name": "web",
+      "command": "python app.py",
+      "port": 8000,
+      "reachable": "private",
+      "health_check_path": "/health"
+    },
+    {
+      "name": "worker",
+      "command": "python worker.py"
+    },
+    {
+      "name": "shift-end-locks",
+      "command": "python shift_end.py",
+      "schedule": "0 18 * * *"
+    }
+  ],
+  "needs": [
+    { "hosting": "postgres" },
+    { "hosting": "key_value" }
+  ],
+  "talks_to": [
+    { "service": "main-app", "env": "MAIN_APP_URL" },
+    { "service": "fraud-scoring-agent", "env": "FRAUD_SCORING_AGENT_URL" }
+  ]
+}
